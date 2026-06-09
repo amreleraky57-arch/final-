@@ -1,38 +1,30 @@
 import { LanguageProvider } from "@/lib/i18n";
-import { Navbar } from "@/components/viralreels/Navbar";
-import { Hero } from "@/components/viralreels/Hero";
-import { Marquee } from "@/components/viralreels/Marquee";
-import { Services } from "@/components/viralreels/Services";
-import { Portfolio } from "@/components/viralreels/Portfolio";
-import { CinematicReels } from "@/components/viralreels/CinematicReels";
-import { UGC } from "@/components/viralreels/UGC";
-import { Stats } from "@/components/viralreels/Stats";
-import { About } from "@/components/viralreels/About";
-import { Testimonials } from "@/components/viralreels/Testimonials";
-import { FAQ } from "@/components/viralreels/FAQ";
-import { FinalCTA } from "@/components/viralreels/FinalCTA";
-import { SocialStrip } from "@/components/viralreels/SocialStrip";
-import { WhatsAppFloat } from "@/components/viralreels/WhatsAppFloat";
-import { Footer } from "@/components/viralreels/Footer";
+import { Navbar } from "@/components/site/Navbar";
+import { Hero } from "@/components/site/Hero";
+import { Services } from "@/components/site/Services";
+import { VideoShowcase } from "@/components/site/VideoShowcase";
+import { Stats } from "@/components/site/Stats";
+import { Results } from "@/components/site/Results";
+import { About } from "@/components/site/About";
+import { UGC } from "@/components/site/UGC";
+import { CTA } from "@/components/site/CTA";
+import { Footer } from "@/components/site/Footer";
+import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 
 export default function App() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-ink-0 text-white antialiased">
+      <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
         <Navbar />
         <main>
           <Hero />
-          <Marquee />
-          <Services />
-          <CinematicReels />
-          <Portfolio />
-          <UGC />
           <Stats />
+          <Services />
+          <VideoShowcase />
+          <Results />
+          <UGC />
           <About />
-          <Testimonials />
-          <FAQ />
-          <SocialStrip />
-          <FinalCTA />
+          <CTA />
         </main>
         <Footer />
         <WhatsAppFloat />

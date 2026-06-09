@@ -1,7 +1,13 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type Lang = "en" | "ar";
-type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: <T extends Record<Lang, string>>(o: T) => string; dir: "ltr" | "rtl" };
+type Bilingual = { en: string; ar: string };
+type Ctx = {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  t: (o: Bilingual) => string;
+  dir: "ltr" | "rtl";
+};
 
 const LangContext = createContext<Ctx | null>(null);
 
@@ -16,13 +22,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang, dir]);
 
   const t: Ctx["t"] = (o) => o[lang];
-  return <LangContext.Provider value={{ lang, setLang, t, dir }}>{children}</LangContext.Provider>;
+  return (
+    <LangContext.Provider value={{ lang, setLang, t, dir }}>
+      {children}
+    </LangContext.Provider>
+  );
 }
 
 export function useLang() {
   const ctx = useContext(LangContext);
-  if (!ctx) throw new Error("useLang must be used within LanguageProvider");
+  if (!ctx) {
+    return {
+      lang: "en" as Lang,
+      setLang: () => {},
+      t: (o: Bilingual) => o.en,
+      dir: "ltr" as const,
+    };
+  }
   return ctx;
 }
 
-export const tx = <E extends string, A extends string>(en: E, ar: A) => ({ en, ar });
+export const tx = (en: string, ar: string): Bilingual => ({ en, ar });
